@@ -1,10 +1,13 @@
 # RailTimetable · 列车时刻表查询
 
-在 Windows 上查询中国铁路计划时刻，绘制一个或多个车站的直达范围，或比较两趟列车的停站和路径。车站查询和绘图可以离线使用。可查北京时间今天起的 15 天，含今天。实际开行情况请以铁路公告为准。
+在 Windows 和 Android 上查询中国铁路计划时刻，查看从车站出发可以直达哪些地方。两版都可离线查站和绘图，查询范围为北京时间今天起的 15 天，含今天。实际开行情况请以铁路公告为准。
 
-**[下载 Windows 公开数据版（EXE）](https://github.com/WQgcx/RailTimetable/releases/latest/download/RailTimetableOpen.exe)** · [版本说明与 SHA-256 校验值](https://github.com/WQgcx/RailTimetable/releases/latest)
+**[下载 Windows 版（EXE）](https://github.com/WQgcx/RailTimetable/releases/latest/download/RailTimetableOpen.exe)** · **[下载 Android 版（APK）](https://github.com/WQgcx/RailTimetable/releases/latest/download/RailTimetable.apk)** · [版本说明与 SHA-256 校验值](https://github.com/WQgcx/RailTimetable/releases/latest)
 
-在装有 .NET Framework 4.8 的 Windows 上，下载后直接运行 `RailTimetableOpen.exe`，无需安装。若内置数据未覆盖查询日，请在程序底部点击「更新时刻表」。也可以[从源码编译](#编译与运行)。
+- **Windows** 需要 .NET Framework 4.8。下载后直接运行 `RailTimetableOpen.exe`，无需安装。可以合并同城多个车站、比较两趟列车的停站和路径，也可以[从源码编译](#编译与运行)。
+- **Android 6.0 及以上** 安装 `RailTimetable.apk` 后打开「列车时刻表 · 公开版」。可离线查车次、查车站、绘制单站直达范围，导出 CSV 和地图。安卓端仅在选择从 GitHub 更新时联网。
+
+两版内置同一份公开时刻表。若数据未覆盖查询日，请点击「更新时刻表」下载新版，或手动导入 `output_gtfs.zip`。本仓库的源码、示例和编译步骤对应 Windows 版。
 
 **允许非商业使用、修改和再分发。** 你可以在任何平台分享源码、修改版和编译产物（含 EXE），请保留版权声明和[非商业使用许可](LICENSE)。商业使用须事先取得书面许可。[第三方数据和服务](THIRD_PARTY_NOTICES.md)沿用各自条款。公开版 EXE 已内嵌许可和第三方说明。
 
