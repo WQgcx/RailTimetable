@@ -157,18 +157,21 @@ internal static class MapChecks
         Quote(RouteSample("Z913",new[]{"山海关","沈阳北"},new[]{"07:00","11:27"}),625,"沈山线");
     }
 
+    // Only these two restrictions depend on the December timetable change.
+    private const TrunkBan Dec28Bans=TrunkBan.Longhai|TrunkBan.Hukun;
+
     private static void CheckHengshui()
     {
         var day=new DateTime(2026,12,27);
         foreach(char prefix in "ZNV")
         {
             string train=prefix+"9901";
-            Check(TrunkRules.For(train,day,0)==TrunkBan.None &&
-                  TrunkRules.For(train,day,1)==TrunkBan.Hukun &&
-                  TrunkRules.For(train,day.AddDays(-1),2)==TrunkBan.Hukun,
+            Check((TrunkRules.For(train,day,0)&Dec28Bans)==TrunkBan.None &&
+                  (TrunkRules.For(train,day,1)&Dec28Bans)==TrunkBan.Hukun &&
+                  (TrunkRules.For(train,day.AddDays(-1),2)&Dec28Bans)==TrunkBan.Hukun,
                   "跨调图运行 "+train);
         }
-        Check(TrunkRules.For("K9901",day,1)==TrunkBan.None,"跨日保留原车次分类");
+        Check((TrunkRules.For("K9901",day,1)&Dec28Bans)==TrunkBan.None,"跨日保留原车次分类");
         var rows=new[]{
             new RailRow{Train="V848",Station="宜春",Departure="22:36",OriginDate=day,TrainNo="overnight"},
             new RailRow{Train="V848",Station="怀化",Arrival="06:23",ArrivalDay=1,OriginDate=day,TrainNo="overnight"}
@@ -179,7 +182,7 @@ internal static class MapChecks
         var drawing=new ReachabilityDrawing(map);
         var section=drawing.IssueFor(service.Sections.Single());
         var batch=new MapBatchTarget{Service=service};
-        Check(service.LastDay==1 && section.Ban==TrunkBan.Hukun && batch.Ban==TrunkBan.Hukun &&
+        Check(service.LastDay==1 && (section.Ban&Dec28Bans)==TrunkBan.Hukun && batch.Ban==section.Ban &&
             section.GeometryComplete && section.CurrentPath!=null && section.CurrentPath.Lines.All(l=>l=="沪昆线"),
             "跨夜行程自动选路和批量调整");
         var geo=RailGeography.Default;
@@ -213,8 +216,8 @@ internal static class MapChecks
             string train=prefix+"9876";
             var rule="XGTK".Contains(prefix) ? TrunkBan.Longhai :
                      "ZNV".Contains(prefix) ? TrunkBan.Hukun : TrunkBan.None;
-            Check(TrunkRules.For(train,day.AddDays(-1))==TrunkBan.None &&
-                  TrunkRules.For(train,day)==rule && TrunkRules.For(train,day.AddDays(1))==rule,
+            Check((TrunkRules.For(train,day.AddDays(-1))&Dec28Bans)==TrunkBan.None &&
+                  (TrunkRules.For(train,day)&Dec28Bans)==rule && (TrunkRules.For(train,day.AddDays(1))&Dec28Bans)==rule,
                   "按始发日判断 "+train);
         }
         foreach(bool reverse in new[]{false,true})
@@ -282,13 +285,6 @@ internal static class MapChecks
                 Check(paths.Length==2 && paths.All(p=>p!=null && !p.Lines.Contains(pair[3])) &&
                     paths[0].To==pair[4] && paths[1].From==pair[4],"保留图定停站 "+pair[4]);
             }
-            var calls=new[]{"宣城","宁国南","绩溪县"};
-            var wan=RouteSample("V3381",reverse?calls.Reverse().ToArray():calls,
-                new[]{"08:00",reverse?"10:07":"09:01","11:08"});
-            var plot=new ReachabilityDrawing(wan);
-            var legs=wan.Services.Single().Sections.Select(c=>plot.IssueFor(c)).ToArray();
-            Check(legs.Length==2 && legs.All(p=>p.GeometryComplete && p.CurrentPath!=null &&
-                p.CurrentPath.Lines.All(l=>l=="皖赣线")) && legs.Sum(p=>p.CurrentPath.Km)==132,"宁国南前后均走皖赣线");
         }
         var ji=RouteSample("T2709",new[]{"南昌西","峡江","吉安西"},new[]{"08:00","08:41","08:59"});
         var route=new ReachabilityDrawing(ji);
@@ -300,9 +296,75 @@ internal static class MapChecks
             "不能从背侧利用联络线调头");
     }
 
+    private static void CheckNingguo()
+    {
+        const string station="宁国南",wan="皖赣线",xuan="宣绩高速线";
+        Check(ParallelSection.SharedYardsLocked(station),"宁国南禁止跨线");
+        Check(ParallelSection.TrainForbids(" t1770","皖赣铁路",station,null) &&
+            ParallelSection.TrainForbids("V3381","宣绩高铁",station,null) &&
+            !ParallelSection.TrainForbids("X1234",wan,station,null),"无日期的线路选择与别名");
+        var combined=TrunkRules.For("K5511",null)|TrunkRules.For("V3381",null);
+        Check(TrunkRules.Conflict(combined,wan,station,station)!=null &&
+            TrunkRules.Conflict(combined,xuan,station,station)!=null,"批量混合车次限制");
+        foreach(bool reverse in new[]{false,true})
+        {
+            string a=reverse?station:"宣城",b=reverse?"宣城":station;
+            var oldLine=new ReachabilityLeg(a,b,new[]{new ReachabilityEdge(a,b,wan)});
+            var fastLine=new ReachabilityLeg(a,b,new[]{new ReachabilityEdge(a,b,xuan)});
+            foreach(var day in new[]{new DateTime(2026,12,27),new DateTime(2026,12,28)})
+            foreach(char prefix in "GTKZNVXCD")
+            {
+                var ban=TrunkRules.For(prefix+"9876",day);
+                Check(oldLine.ForbiddenFor(false,ban)=="GTK".Contains(prefix) &&
+                    fastLine.ForbiddenFor(false,ban)=="ZNV".Contains(prefix),
+                    "线路限制 "+prefix+" "+a+"—"+b+" "+day.ToString("yyyy-MM-dd"));
+            }
+            // The same switch is forbidden both between booked calls and inside one leg.
+            foreach(string north in new[]{wan,xuan})
+            foreach(string south in new[]{wan,xuan})
+            {
+                string next=south==wan?"绩溪县":"十里岩所";
+                var enter=new ReachabilityEdge(reverse?next:"宣城",station,reverse?south:north);
+                var leave=new ReachabilityEdge(station,reverse?"宣城":next,reverse?north:south);
+                var before=new ReachabilityLeg(enter.From,station,new[]{enter});
+                var after=new ReachabilityLeg(station,leave.To,new[]{leave});
+                var through=new ReachabilityLeg(enter.From,leave.To,new[]{enter,leave});
+                Check(through.HasForbiddenTurn()==(north!=south) &&
+                    (ReachabilityLeg.JoinConflict(before,after)!=null)==(north!=south),
+                    "宁国南停站和通过 "+enter.Line+"—"+leave.Line);
+            }
+            foreach(string train in new[]{"Z3381","N3381","V3381"})
+            {
+                var calls=new[]{"宣城",station,"绩溪县"};
+                if(reverse)Array.Reverse(calls);
+                var map=RouteSample(train,calls,new[]{"08:00",reverse?"10:07":"09:01","11:08"});
+                var plot=new ReachabilityDrawing(map);
+                var legs=map.Services.Single().Sections.Select(c=>plot.IssueFor(c)).ToArray();
+                Check(legs.Length==2 && legs.All(p=>p.GeometryComplete && p.CurrentPath!=null &&
+                    p.CurrentPath.Lines.All(l=>l==wan)) && legs.Sum(p=>p.CurrentPath.Km)==132,
+                    train+" 全程皖赣线 "+calls.First()+"—"+calls.Last());
+            }
+            foreach(string train in new[]{"G7632","T1770","K5511"})
+            {
+                bool skipXuancheng=train=="T1770";
+                var calls=new[]{skipXuancheng?"湾沚南":"宣城",station,"黄山北"};
+                if(reverse)Array.Reverse(calls);
+                var map=RouteSample(train,calls,new[]{"08:00",reverse?"08:33":skipXuancheng?"08:26":"08:16",
+                    skipXuancheng?"08:59":"08:49"});
+                var plot=new ReachabilityDrawing(map);
+                var legs=map.Services.Single().Sections.Select(c=>plot.IssueFor(c)).ToArray();
+                Check(legs.Length==2 && legs.All(p=>p.GeometryComplete && p.CurrentPath!=null &&
+                    p.CurrentPath.Lines.Contains(xuan) && !p.CurrentPath.Lines.Contains(wan)) &&
+                    legs.Any(p=>p.CurrentPath.Via.Contains("绩溪北")),
+                    train+" 经宣绩高速线 "+calls.First()+"—"+calls.Last());
+            }
+        }
+    }
+
     private static void CheckDirectionPreference()
     {
         CheckThroughLinks();
+        CheckNingguo();
         CheckDec28Routes();
         CheckHengshui();
         foreach(string train in new[]{"C330","C336","C9100"})

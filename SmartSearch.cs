@@ -69,6 +69,7 @@ internal sealed class SmartRailGraph
 
     internal bool TrainForbids(string train,int line,string from,string to,TrunkBan ban=TrunkBan.None)
     {
+        if(ban==TrunkBan.None)ban=TrunkRules.For(train,null);
         return (ban!=TrunkBan.None && TrunkRules.Conflict(ban,Names[line],NodeName(from),NodeName(to))!=null) ||
             ParallelSection.RequiresJinghu(train) &&
             ParallelSection.RestrictedLineMessage(Names[line],NodeName(from),NodeName(to))!=null;
@@ -1233,7 +1234,7 @@ internal sealed partial class SmartSearch
             trainParity = (number[number.Length-1] - '0') % 2 == 1 ? 1 : -1;
         lines = new List<string[]>(graph.Lines);
         State = new SmartSearchState {
-            PlannerRevision = 5,
+            PlannerRevision = 6,
             SearchMode = mode, OriginCode = start, DestinationCode = end,
             Constraints = required,
             Version = graph.Version,

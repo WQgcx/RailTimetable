@@ -69,7 +69,7 @@ internal sealed class ParallelSection
     // Both 青荣 and 潍荣 list 莱西 and 莱西东所. Only the latter is
     // the crossover, including when 莱西 is a scheduled stop.
     internal static bool SharedYardsLocked(string station)
-    { return station=="上海松江" || station=="新乡东" || station=="莱西" || station=="德清"; }
+    { return station=="上海松江" || station=="新乡东" || station=="莱西" || station=="德清" || station=="宁国南"; }
 
     private static bool NoCrossover(string station)
     { return station=="永修" || station=="歙县北" || SharedYardsLocked(station); }
@@ -176,6 +176,7 @@ internal sealed class ParallelSection
             case "昌景黄高铁": case "昌景黄高速线": case "昌景黄铁路": return "杭昌高速线";
             case "合福": case "合福高铁": case "合福高速": case "合福高速铁路":
             case "合福客专": case "合福客专线": return "合福高速线";
+            case "皖赣": case "皖赣铁路": return "皖赣线";
             case "宣绩高铁": case "宣绩高速": case "宣绩高速铁路": return "宣绩高速线";
             case "沪昆铁路": case "沪昆普速线": return "沪昆线";
             case "金山铁路": case "金山市域铁路": return "金山线";
@@ -276,7 +277,10 @@ internal sealed class ParallelSection
         return null;
     }
     internal static bool TrainForbids(string train,string line,string from,string to)
-    { return RequiresJinghu(train) && RestrictedLineMessage(line,from,to)!=null; }
+    {
+        return TrunkRules.Conflict(TrunkRules.For(train,null),line,from,to)!=null ||
+            RequiresJinghu(train) && RestrictedLineMessage(line,from,to)!=null;
+    }
     internal const string JinqinMessage="Z、N、V 字头列车不能走津秦高速线。";
     internal const string HamuMessage="Z、N、V 字头列车不能走哈牡客专线。";
     internal const string HaqiMessage="Z、N、V 字头列车不能走哈齐客专线。";
@@ -289,8 +293,10 @@ internal sealed class ParallelSection
     private static bool GanzhouShenzhen(string s)
     { return s=="京港高速线赣深段" || s=="赣深高速线" || s=="赣深高铁" || s=="惠罗联络线"; }
 
+    internal const string NingguoMessage="宁国南站禁止换线，请沿同一条线路通过。";
     internal static string Conflict(string station,string a,string b)
     {
+        if(station=="宁国南")return NingguoMessage;
         if(station=="乐化")return "南昌方向不能在乐化折返至南昌西或南昌西环线，反向同样适用。";
         if(LineFamily(a)=="津秦高速线" || LineFamily(b)=="津秦高速线")
             return station+"站区的津秦高速线只能接京哈线。";

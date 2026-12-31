@@ -1271,7 +1271,8 @@ internal sealed partial class ReachabilityDrawing
                 if(!FitsAddition(service,pair.Key,leg))continue;
                 var rest=serviceChoices.Where(p=>p.Key!=pair.Key).Select(p=>p.Value).ToArray();
                 string conflict=MissingService.AdditionJoinConflict(leg,rest);
-                if(conflict==JinqinConnection.Message || MapCorridors.AdditionConflict(
+                if(conflict==JinqinConnection.Message || conflict==ParallelSection.NingguoMessage ||
+                    MapCorridors.AdditionConflict(
                     map.RouteGraph??SmartRailGraph.Embedded.Value,service.Train,leg,rest)!=null)continue;
                 var pieces=new List<PointF[]>();
                 bool complete=RenderPath(leg,geo,trace,pieces);

@@ -5,21 +5,26 @@ using System.Linq;
 // X/G/T/K depend on the class at origin. A Z/N/V service still
 // running on changeover day keeps its conventional-train restriction.
 [Flags]
-internal enum TrunkBan { None=0, Longhai=1, Hukun=2 }
+internal enum TrunkBan { None=0, Longhai=1, Hukun=2, WanGan=4, XuanJi=8 }
 
 internal static class TrunkRules
 {
     internal static TrunkBan For(string train,DateTime? origin,int lastDay=0)
     {
-        if(!origin.HasValue || String.IsNullOrWhiteSpace(train))
-            return TrunkBan.None;
-        switch(Char.ToUpperInvariant(train.TrimStart()[0]))
+        if(String.IsNullOrWhiteSpace(train))return TrunkBan.None;
+        char prefix=Char.ToUpperInvariant(train.TrimStart()[0]);
+        // The two Anhui bans also apply to undated searches and manual entries.
+        switch(prefix)
         {
             case 'X':case 'G':case 'T':case 'K':
-                return origin.Value.Date>=EmuCorridors.Renumbering ? TrunkBan.Longhai : TrunkBan.None;
+                var express=prefix=='X' ? TrunkBan.None : TrunkBan.WanGan;
+                if(origin.HasValue && origin.Value.Date>=EmuCorridors.Renumbering)express|=TrunkBan.Longhai;
+                return express;
             case 'Z':case 'N':case 'V':
-                return (EmuCorridors.Renumbering-origin.Value.Date).Days<=Math.Max(0,lastDay)
-                    ? TrunkBan.Hukun : TrunkBan.None;
+                var conventional=TrunkBan.XuanJi;
+                if(origin.HasValue && (EmuCorridors.Renumbering-origin.Value.Date).Days<=Math.Max(0,lastDay))
+                    conventional|=TrunkBan.Hukun;
+                return conventional;
             default:return TrunkBan.None;
         }
     }
@@ -74,7 +79,12 @@ internal static class TrunkRules
 
     internal static string Conflict(TrunkBan ban,string line,string a,string b)
     {
-        if(ban==TrunkBan.None || line==null || a==null || b==null || a==b)return null;
+        if(ban==TrunkBan.None || line==null)return null;
+        if((ban&TrunkBan.WanGan)!=0 && ParallelSection.LineFamily(line)=="皖赣线")
+            return "G、T、K 字头列车不能走皖赣线。";
+        if((ban&TrunkBan.XuanJi)!=0 && ParallelSection.LineFamily(line)=="宣绩高速线")
+            return "Z、N、V 字头列车不能走宣绩高速线。";
+        if(a==null || b==null || a==b)return null;
         bool longhai=(ban&TrunkBan.Longhai)!=0 && (line=="陇海线" || line=="陇海铁路" || line=="陇海");
         bool hukun=(ban&TrunkBan.Hukun)!=0 && (line=="沪昆高速线" || line=="沪昆高铁" ||
             line=="沪昆高速" || line=="沪昆高速铁路");
