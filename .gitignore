@@ -1,0 +1,32 @@
+# Local builds and editor files
+*.exe
+*.pdb
+*.user
+*.suo
+*.log
+*.tmp
+*.bak
+bin/
+obj/
+.vs/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local settings and credentials
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Exports and downloaded archives
+*.csv
+*.png
+!/docs/shanghai-lhasa.png
+*.svg
+*.apk
+*.zip
+!/output_gtfs.zip

@@ -1,0 +1,118 @@
+铁路地理图层
+
+下文记录离线底图的制作与历史校核过程。文中提及的开发脚本和验证目录仅用于制图阶段，不属本包编译或运行所需的文件。
+
+rail-geography.bin.gz 是供本程序离线读取的地理数据库，使用 WGS84 经纬度。
+
+轨迹取自 © OpenStreetMap contributors，由 Humanitarian OpenStreetMap Team 发布中国铁路 GeoJSON（2026-10-09 快照）。
+https://data.humdata.org/dataset/hotosm_chn_railways
+https://production-raw-data-api.s3.amazonaws.com/ISO3/CHN/railways/hotosm_chn_railways_osm_geojson.zip
+上游压缩包 SHA-256 为 d1bfb82dd0cf1dded399391a858f7d1b2a722c5a9e3ab6b9c6de91f653c03137。
+在安徽、北京、重庆、福建、广东、广西、贵州、海南、河北、黑龙江、河南、香港、湖北、湖南、内蒙古、江苏、江西、吉林、辽宁、山东、上海、四川、天津、云南、浙江，使用 Open CR Map Data 从 Geofabrik OSM 地区提取物筛选的铁路 PBF 补充同一底图。匹配到相同 OSM way 编号时采用较新几何，其他地区保留 HOT 全国数据。
+https://crmapdata.lihugang.top/
+https://www.geofabrik.de/data/download.html
+股道校核版在原 25 份地区提取物的基础上补入甘肃、宁夏、青海、陕西、山西、西藏、新疆，新增文件的清单时间为 2026-12-11 11:19:03 UTC。全部 32 份文件名、来源和 SHA-256 见 release-sources.json。
+OpenRailwayMap 和本程序都使用 OpenStreetMap 数据。这里核对的是同源轨道几何，网页渲染、更新时间和过滤条件可能不同。32 份文件内按 OSM way 编号去重后的 434162 条 railway=rail 记录，其 868324 个端点均在同名轨迹中找到，坐标精度为百万分之一度。该检查包含未命名轨道，不能据此判定每处道岔均连接正确。详见 verification/osm。
+https://wiki.openstreetmap.org/wiki/OpenRailwayMap
+Open CR Map Data 清单时间按省份记录为安徽、北京、重庆、福建、广东、广西、河北、河南、香港、湖北、湖南、江苏、江西、山东、上海、天津、浙江 2026-12-10 09:43:12 UTC，贵州、海南、黑龙江、内蒙古、吉林、辽宁、四川、云南 2026-12-11 11:19:03 UTC。文件 SHA-256 前 12 位依次为安徽 f926ae88bb14、北京 55779737b7e7、重庆 2ad93ebbfd44、福建 d7d7fa8bc6c0、广东 d9eaa50e8473、广西 04f63b8ef05e、贵州 d3c383be1817、海南 04a38d3d9cbf、河北 2c14b6c2b8b0、黑龙江 0a14e571e9be、河南 666388b56a73、香港 5882777d54b5、湖北 b7c5eb01a2a8、湖南 9e66e3adadf6、内蒙古 cf54fa80dfec、江苏 c18edc56aa60、江西 43a7dbb2bd27、吉林 933f5354accf、辽宁 c9dc93790de2、山东 63cd7f31f7d8、上海 3411121d058e、四川 e862ccab26b9、天津 aee4d7cb865a、云南 2988464961fd、浙江 8f80e45894d5。
+OSM 数据及本程序随附的改编地理数据库遵循 Open Data Commons Open Database License 1.0。可以按该协议复制、分发、修改数据库。分发改编数据库时请保留来源、署名及同一许可。
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+国铁车站坐标补充自 wensimehrp/chinese-railway-gtfs（WGS84，来源为 OpenStreetMap），按 CC BY 4.0 署名使用。
+https://github.com/wensimehrp/chinese-railway-gtfs
+https://raw.githubusercontent.com/wensimehrp/chinese-railway-gtfs/main/coordinates.csv
+本次坐标文件 SHA-256 为 91428bec8b3e5cfdadc9bf42c767e89eacfdaa2c33878b5c903ac2581a9a3f8a。
+https://creativecommons.org/licenses/by/4.0/
+
+程序保留 railway=rail 的轨迹，按共用顶点拆分线段，对曲线做约 8 米容差的简化。车站匹配使用国铁坐标和 OSM 站点记录。有轨道通过站场而最近的既有轨迹节点距离站点超过 110 米时，会在实际轨道上投影出站点锚点，一般投影上限为 300 米。对于结算表确认经本站的线路，在站场内单独匹配带线名的轨道，距离上限为 520 米。平行或立体交叉的轨道各自独立。当国铁坐标和同名地铁站的 OSM 节点重合时，核对同地的独立铁路站点。缺少车站坐标、线路资料不全、或不能找到可信连通路径时，图上可能有空缺。铁路线是地理轨迹，其上色区段是根据时刻表和客里表匹配的可能经由。
+目录中只有 OSM 站位的车站，在候选位置集中于同一站区时也可投影到经过站场的轨道。候选来自不同地区时，利用同线两侧有独立坐标的邻站和客里表公里数排除不可能的位置。遇到附近同名铁路站址，只有原站位没有匹配到电报码所属线路、另一个明确铁路站区能在 200 米内匹配该线路时，才用另一个站址。省界相同 OSM way 编号按最新修订处理，较新数据中已改为停用、废弃或施工的轨道不会由较早的全国快照补回。同一 OSM way 完全相同的线形只导入一次。
+线路所位置取自上述 OSM 数据中带名称的 railway=junction 节点。客里表中省略“线路所”的地名与异地车站重名时，按区间两端和客里表里程核对位置。山东的桥南线路所对应 OSM 节点 8438901609。
+省级提取物之间用相同 OSM 节点编号连通。省数据与全国快照的端点发生轻微移动时，须能从同一条具名 OSM way 的两个版本确认其对应关系。只有两端移动均在145 微度以内（约 16 米）、节点数相同且至少两个内部顶点的位置与顺序保持一致时，才用该 way 的对应端点连接原快照中的同线邻段。存在冲突时保留底图缺口。
+对于标注为 railway=railway_crossing 的交叉点，仅当两条不同的原始轨道均穿过该点，且能区分四个方向的相邻顶点时，才将两条轨道分开。本次处理 3152 个交叉点。每条轨道都允许双向通行和换向。站内道岔和渡线仍按实际连接关系处理。
+一四一所、前岗所、杨庄所、樵坪山所、皂桷磅所、格尔木河所等线路所按两条线路的原始共用顶点定位。春申南所、安康东、乐化和成都枢纽等地按具体换入、换出线路选用接轨点，保留原站坐标。接轨坐标、线路对和原始节点编号见 geo-data/build_geography.py。
+集二线与集通线在贲红站接轨。经大陆号往返商都时使用两线共用的 105 号道岔，经芦家村往返商都时保留贲红站内换向。客里表中的贲红站与其北侧约 3.3 公里的贲红线路所分别定位。
+https://ggzyfw.beijing.gov.cn/jyxxggjtbyqs/20250107/4918400.html
+https://www.openstreetmap.org/node/277601609
+https://www.openstreetmap.org/node/843202351
+https://www.openstreetmap.org/node/9117619574
+
+车站和线路所按客里表节点分别定位。内置客里表的 243 个“××所”在候选中显示线路所全称。其中 17 组同时存在同名车站。保留“钟鸣”和“钟鸣所”等节点各自的里程、站序和换线关系，单独处理“平箐所”与“平菁线路所”等异写。刘集、桥南在这一版客里表中分别对应山东的刘集线路所和桥南线路所，用带 @ 的独立坐标键保存，仍保留其他省份的同名站点。
+
+南湖北所、庙山北所、夏官营客所等按两条轨道共用的原始道岔定位。楠姆庙所按滠武线来向区分外绕线的两处道岔。楼子下线路所位于赣韶线上，沿京九正线经该里程点时继续沿正线绘图。龙家营站与龙家营线路所之间的京哈线站场股道未标线名，仅在两端直接共用一段短轨道时使用该段。具体点号和邻接线名见 geo-data/build_geography.py。坐标和连通性只用于匹配可能经由。
+https://jprailfan.com/tools/stat/index.php?linename=夏官营客联线
+https://www.china-emu.cn/RailRoads/Line/?LineName=滠武线
+成都龙泉驿（CEE）的站点和成花线轨道取自四川铁路底图。原工程名十陵南，十陵为另一个站。青白江站内的渡线连通成都北环线、宝成线和川青线。达州至三汇镇的达成线计程区间也可用底图标为襄渝线的轨道核对。
+https://www.openstreetmap.org/node/14114209531
+https://www.openstreetmap.org/way/1134269488
+本次索引含全国补充数据和烟台南站改前轨迹共 435234 条来源轨迹、701801 个拆分区间。内置查询站名共 3423 个，其中 3393 个有底图站点，3386 个带附近轨道锚点。重名站仍需核对所属线路和里程。此统计不表示已确认办理客运。
+
+合川按宁蓉线对应的沪蓉线、崖州西按海南环岛高速线西段对应的海南西环高速线，在各自的原始轨道上补充站点投影。这样可避免经渭沱折返或错走西环货线。平行股道仍然独立，新增投影不会连通两线。站点和股道见 OSM 节点 7212001156、12747906901 及 way 347532918、600573017。
+https://www.openstreetmap.org/way/347532918
+https://www.openstreetmap.org/way/600573017
+
+米雄、呼衡、杜岳、曹坊和上饶联络线使用原始道岔作为换线位置。杜家村所至杜岳联络线共用一段衡港高速线。各道岔的 OSM 节点编号及所连的两条实际轨道列于 geo-data/build_geography.py。宝中线的崇信按 OSM 节点 1783909006 定位，作为核对庙庄站址的相邻里程点。
+https://www.openstreetmap.org/node/11297228733
+https://www.openstreetmap.org/node/1783909006
+
+凤上线天桥采用庙阳与灌水之间的 OSM 7527334064，排除辽西同名站。小团山所、草金所、黄台、大安、牛王北所、汪家庄所、兰花坡所、秦祺村所单独记录换线位置。大安站内经 OSM way 1340116186 接入大安联络线。怀化至磨砂溪所沿渝怀线进路接入怀衡沪昆联络线。上郭关所至新寨所经秦祺村所的沪昆计程区间按贵阳客车外绕线描轨。
+https://www.openstreetmap.org/node/7527334064
+https://www.openstreetmap.org/way/1340116186
+https://www.openstreetmap.org/node/1681825290
+https://www.openstreetmap.org/node/11512936459
+站区接续表共 1567 项，其中 1375 项可通，192 项未接通，未收录的组合保留未知。南珠高速线南玉段按 OSM 关系 16662342 的两处接入点分别匹配杨屋线路所（11330464847）和新塘村线路所（8302731170）。永康东按 8837178590 定位金台线与金温货线。于都经旧赣龙线转京九线往赣州方向按赣州东的道岔 4506278952 定位。
+钦北线旧线（OSM 关系 1906253）有轨道停用。自动绘图时可改选时分与里程相容的邕北线（11543742）。陇海线桑园子至兰州东部分旧轨道在关系 284857 中已标为废弃。遇到缺口只绘有依据的部分。
+烟台南站改期间保留历史走向。绘图层单独导入山东快照中 16 段站改前的青荣城际线、烟荣联络线轨迹，按原始 OSM 节点与站外轨迹连接。仅接受 build_geography.py 内列明的对象和版本，不把这些历史轨迹加入站内换线核对表。四条进路的资料见 verification/osm/historical-ways.tsv。自动经由按停站、时分和线路条件判断，不按计划施工日期强制绕道。站改后的具体股道可能不同。下列公告仅作站改背景资料。
+https://www.yantai.gov.cn/art/2025/10/23/art_11800_3293973.html
+https://www.weihai.gov.cn/art/2025/10/24/art_58956_6063805.html
+陈官营至西固城的西固城线按兰枢环行线核对。OSM way 221350927 和 1223224186 约 3 公里标为废弃。手选时保留西固城侧的现轨，不借用经福利区的兰新线代替环行线。
+
+2026 年 12 月 12 日以 OpenRailwayMap 和 OSM 的站场、轨道及里程复核缺失和疑似错位站点。南通东改用宁启线国铁站点，邳州旧址仅接陇海线。丰沙线雁翅至沙城两条径路按各自站场匹配，避免将相邻站场视为同一站。平行股道仍须有轨道连接。客里表与底图线名不同时，先按原名匹配，再按已核对的异名和区段严格寻轨。例如钦北线仅合浦至北海段可借用邕北线，钦州东至合浦段独立保留。缺少匹配轨迹时不绘制直线。
+https://www.openrailwaymap.org/
+https://www.openstreetmap.org/node/2990299387
+https://www.openstreetmap.org/node/9265808482
+https://www.openstreetmap.org/node/9265808481
+https://m.fx361.com/news/2018/0124/15615368.html
+
+绵竹南沿用川青线站位。兴安按电报码 XAZ 定位到湘桂线，建设（JET）的同名异地坐标已排除。卫东沿用维基百科《卫东站（内蒙古）》给出的站位，已与白阿线轨道核对。三桥和磨憨边境使用源轨道共用节点。站场内的长直轨道用站位到轨道线段的最近距离识别，连通关系仍按原始轨道节点计算。底图空缺处保留空缺。
+https://www.openstreetmap.org/node/4905588130
+https://www.openstreetmap.org/node/1573735883
+https://zh.wikipedia.org/wiki/卫东站_(内蒙古)
+
+乐清东的底图站点为 OSM 节点 7714110152，坐标为东经 120.9874964°、北纬 28.2002762°，原始数据同时记录旧名绅坊。站点位于雁荡山和乐清之间的杭深线。办客站名与旧里程表的对应关系见《线路数据说明》。
+https://www.openstreetmap.org/node/7714110152
+
+station-track-turns.tsv 使用上述省级 PBF 中的原始 OSM 轨道节点核对结算站内两条线路的接续，沿用 ODbL 1.0。计算允许经道岔、联络线和换向走行。程序按来线、去线及对应邻站区分接法。只有底图能够辨认两个分开的站场或立体交叉线路、在扩大核对范围后仍无连接时，才排除该处的换线。未知接法继续保留。该表描述股道的物理连通性，具体列车的实际经由仍需结合停站和时刻判读。
+
+2026 年 12 月 12 日　线路与接轨复查
+线路别名限定在核对过的区段。田王与阜阳北采用相交两线共有的道岔节点，虹封线按虹桥北分歧核对。站内优先找实轨，两端都落在同站轨道锚点、距站点各不超过 650 米且间距不超过 650 米时，允许显示短距离近似衔接。此处理不赋予线路新的换线能力。花都到广州北的零公里接算关系不作轨道。广州北不直接从京广线跨场换入京广高速线，反向同样处理。
+https://www.openstreetmap.org/node/13100799201
+https://www.openstreetmap.org/node/8050290137
+https://www.openstreetmap.org/node/3652348936
+https://www.openstreetmap.org/node/4237006295
+https://jtj.gz.gov.cn/gkmlpt/content/8/8494/post_8494489.html
+
+淮南、水家湖、炉桥、刘府和蚌埠东一带按水张、淮南和水蚌线路的分段命名核对。益永线益阳东至娄底段匹配益湛。南昌西环线乐化至向塘段匹配南昌枢纽西环线。磁莱线采用磁东和东莱两段。
+https://www.openstreetmap.org/way/374927779
+https://www.cnr.cn/ah/tp/20201228/t20201228_525376744.shtml
+https://www.openstreetmap.org/relation/3189506
+https://shandong-chorography.org/database/a/section/41/article/41/
+
+襄渝线经过白河时，十堰往安康方向按白河东，反向按白河县。时刻表中明确的区间端站保留。哈尔滨至太平桥的客运正线按哈佳和哈牡的进路处理，避免绕进滨江尽端货场。
+https://www.openstreetmap.org/node/2662698050
+https://www.openstreetmap.org/node/3074370255
+https://zh.wikipedia.org/wiki/白河县站
+https://documents1.worldbank.org/curated/en/128321489655929135/pdf/SFG3156-RP-CHINESE-P117341-Box402895B-PUBLIC-Disclosed-3-13-2016.pdf#page=10
+
+钦州至钦州东的钦北线改建桥段按广西 OSM 数据中的桥位与两端钦东联络线相接。形状点来自 OpenStreetMap contributors，适用 ODbL 1.0。仅在原有两端接点均可核对时用于绘图。来源标记为施工，铁路复运情况未核实。钦州东至合浦旧段仍不借用平行线。兰州附近的旧轨道同样保留其缺口。
+https://www.openstreetmap.org/way/839656074
+https://www.openstreetmap.org/way/1441691648
+https://www.hunantoday.cn/news/xhn/202609/33761875.html
+https://gansu.gscn.com.cn/system/2016/06/24/011411653.shtml
+
+琼州海峡铁路轮渡（2026 年 12 月 12 日）
+
+省级铁路提取物未包含轮渡水程，按 OSM way 25172513 第 22 版的 38 个有序节点单独补入，© OpenStreetMap contributors，ODbL 1.0。两端节点为 274403094 和 7638989862。北港接湛海线，南港接西环货线，海上段约 23.55 公里。仅供粤海轮渡线该区间绘图，未在铁路寻路图中将两岸直接连通。轨迹供示意。
+https://www.openstreetmap.org/way/25172513
+https://api.openstreetmap.org/api/0.6/way/25172513/full.json
+https://www.openstreetmap.org/copyright

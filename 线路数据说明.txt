@@ -1,0 +1,107 @@
+﻿智能搜索使用的全国客运线路站序
+
+程序按铁路营业线查找候选站，再用所选日期的公开车站时刻表核对列车是否停靠。线路表本身不记录某趟车当日的停站。
+
+资料与版本
+
+中国国家铁路集团有限公司客运部编制的《铁路客运运价里程表》按站名索引、所属线路和沿线里程组织。中国铁道出版社介绍：
+https://www.tdpress.com/cms/spsj/159
+
+本程序内置的电子线路表来自 wensimehrp 的 Chinese Railway GTFS 项目。使用该项目 2026 年 11 月 24 日发布的独立附件 lines.json。这个日期是上游附件发布日期。铁路部门出版物与社区整理的电子快照可能存在差异。
+https://github.com/wensimehrp/chinese-railway-gtfs
+https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841
+附件 SHA-256：712e7adef302f93f6e7f0a05414f10bd82adc4c5eb2be378c8f17325d81005a2
+
+该项目的线路采集程序按线路读取黄河铁路网的《车站信息查询系统》。该系统提供线路、车站编号、是否为接算站等资料。鸣谢黄河铁路网提供原始整理。
+https://jprailfan.com/tools/stat/
+https://github.com/wensimehrp/chinese-railway-gtfs/blob/adb0852/line_scraper/src/line_scraper.gleam
+
+整理及覆盖
+
+本版于 2026 年 12 月 4 日转换为制表符分隔的 rail-lines.tsv。每行对应一条来源线路，按原有站序保存，并逐行检查累计里程递增或持平。相邻重复记录合并，环线返回同一站的记录保留。使用现有 12306 车站名录按完整站名匹配电报码，未匹配站名以 @ 为前缀，仅用于本地线路连接。跨线联络和运营径路可能因调图调整。
+
+2026 年 12 月 12 日复核后，电子表共 789 条线路、5,119 个不同站点或连接点、5,830 个不同无向区间。程序内 3,423 个站码中，3,400 个可对应线路，23 个暂不接入。3,400 个站中，3,386 个有底图轨道锚点，7 个缺可靠坐标，7 个有坐标但无轨道锚点。站序包含历史站位和非办客点，是否停靠须查所选日期的时刻表。
+
+本次查阅 OpenRailwayMap 的站点与丰沙线分方向里程标，结合线路站序资料，将官厅西（KEP）接入丰沙线雁沙下行段。该段的雁翅、珠窝东、沿河城西、旧庄窝东、官厅西、邢家堡、沙城依次距雁翅约 0、11、21、33、45、53、63 公里。里程按底图标注取整，用于寻路。官厅（GTP）与官厅西分列。地理数据归属及许可见《铁路地理数据说明》。
+https://www.openrailwaymap.org/#map=14/40.252418/115.578452&style=standard
+https://m.thepaper.cn/newsDetail_forward_2266612
+
+干武线改造时关闭的岳家井、庆阳山、石峡子，以及磁西、莱芜西旧站撤回上版补点。平安镇列入关闭方案，暂未确认现状，暂缓补点。保留站名和电报码，前后邻站原有里程不变。
+https://gansu.gscn.com.cn/system/2017/01/04/011577377.shtml
+https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/nscxmgs/201605/t20160522_339407.shtml
+https://zh.wikipedia.org/wiki/磁西站
+https://zh.wikipedia.org/wiki/莱芜西站
+
+川青线青黄段什邡西与安州之间的“棉竹南”改为绵竹南（MNE）。只对明确的误字、异写和未复用旧名使用通用别名。宁蓉线旧巴东、太新线旧武乡分别按所属线路改为野三关、武乡东。郑渝高速线的巴东和郑太客专线的武乡保持独立。京通线按现敖汉、木头营子的站序处理。红河与蒙自分别保留，弥蒙高速线按红河接入玉河线。
+https://www.mztoday.gov.cn/show/69302.html
+https://www.thepaper.cn/newsDetail_forward_16972603
+https://www.xzrbw.com/info/1286/452486.htm
+https://m.thepaper.cn/newsDetail_forward_32498991
+https://www.openstreetmap.org/node/1720956541
+https://www.openstreetmap.org/node/2662698029
+
+16 条补充线路或区段按底图与既有站序核对。部分距离为实际轨道测距取整或历史里程折算，只用于路径估算。旧表校正包括牟平、灵宝西的累计里程。白阿线平安镇及磨万铁路纳堆里程为估算值。未掌握可靠坐标的站不画推测位置。轨道通路不表示线路已经开通办客。
+https://jtj.gz.gov.cn/gkmlpt/content/10/10947/post_10947514.html
+https://ah.people.com.cn/n2/2026/0909/c374164-41691016.html
+https://www.gaotie.com.cn/checi/D87.html
+https://www.gaotie.com.cn/checi/D88.html
+https://note.com/navitime_tech/n/n8714e28104c5
+https://zh.wikipedia.org/wiki/白阿铁路
+https://zh.wikipedia.org/wiki/通让铁路
+https://zh.wikipedia.org/wiki/锦承铁路
+
+杭深线雁荡山与乐清之间的绅坊站自 2021 年 11 月 18 日起更名为乐清东（OLH）。程序读取原始线路资料和用户已下载的客里表时，通过 station-renames.tsv 将该旧名节点关联到现用电报码，再与地图和时刻表匹配。乐清与绅坊西各自保留独立站名。
+铁路上海局的更名公告 https://m.thepaper.cn/newsDetail_forward_15060829
+
+内置接算线路对（rail-junctions.tsv）使用黄河铁路网《车站信息查询系统》的“是否接算站”和同站“该站接算线路”两列。19 个铁路局或地区页面均注明数据日期为 2026 年 10 月 22 日（2026-03 专刊）。按站名、路局核对了内置站序的 4,992 个站点，再按线路列表核对换入线路是否也经过本站。原表收录 1,179 个可换线的接算节点、2,385 组无向线路对。例如，武清可在京津城际线和武津线之间换线。按数据表确定的换线可能性仍需用该次列车时刻核实。
+来源示例：https://jprailfan.com/tools/stat/?linename=京津城际线
+路局站表示例：https://jprailfan.com/tools/stat/?burename=济南
+
+2026 年 12 月 12 日补充了成都龙泉驿（CEE）、成花线、十院联络线、成都北环线、旗公联络线以及达成线、成渝线、成昆线成攀段的接轨节点。新增 11 组换线关系，合计 1,185 个接算节点、2,396 组无向线路对。新增线路及接轨点按四川铁路底图核对，部分新增里程取自轨道测距并按整公里取近似值，供程序估算经由，不作正式运价里程使用。新增地理数据来源为 © OpenStreetMap contributors，ODbL 1.0，详见《铁路地理数据说明》。
+成都龙泉驿与成都西之间自动选线时，优先使用经旗江、公兴、双流和红牌楼的连通线路。指定其他经由时仍可调整。
+https://www.openstreetmap.org/node/14114209531
+https://www.openstreetmap.org/copyright
+
+原有线路读取同一版本 lines.json 的线路累计公里数（rail-mileage.tsv），按区间公里数及换线代价估算经由。用户在客里表接算图取得并导入的有序站点用于限定搜索范围。
+https://kelibiao.com/#jiesuanzhangraph
+
+客里表历史更新说明（公开数据版使用内置快照）
+
+公开数据版使用内置客里表。以上数字仅指随程序附带的电子表，计划停站按所选日期的时刻表核对。
+新版更新会一并保存线路详情中每个站的接算标记，并按接算图的节点编号记录相接线路。两条已更新线路须在图中接入同一节点，该节点须参与网站经由计算，且其许可线路须包含这两条线路。程序再核实两侧线路详情均将本站标为接算，才会在此换线。同名的不同节点分别处理。只有一侧有更新标记时，还须查到内置表列出的线路对。旧版下载文件缺少成都枢纽新增线路时，在内存中按相邻站序补充节点，保留原有站点的累计里程。旧版搜索断点沿用当时的下载文件或随程序保留的上一版内置线路表（rail-previous.tsv.gz）。
+
+铁路地图复核版使用 rail-revisions.tsv 在内存中匹配旧下载的线路、站序与里程。撤回旧补点时须同时匹配前后站名与两段里程，保留原下载文件。新下载中已经单独提供的线路优先采用网站数据。遇到两条已下载线路，仍核对网站的接算节点。内置换线表含 1,227 个接算节点、2,459 组无向线路对。程序保留本次复核前的宜兴高铁版、宜兴主线补入前的线路修正版、全国站名校正版、成都枢纽版及之前一版的内置站序与里程，供恢复旧断点时使用。
+
+许可
+
+Chinese Railway GTFS，wensimehrp 及贡献者。上游数据按知识共享署名 4.0 国际许可协议（CC BY 4.0）提供。本版对 lines.json 进行了字段筛选、站名与电报码匹配、相邻重复项处理和格式转换。源自此项目的内容沿用同一许可。完整许可文本随附《线路数据许可.txt》。
+https://creativecommons.org/licenses/by/4.0/
+
+宜兴高速线主线补充
+保留宜兴高速线宜昌段（宜昌北至杨家塝线路所，9 公里），补入杨家塝线路所经下堡坪至兴山的宜兴高速线。在杨家塝线路所可接宜昌段和杨闵联络线，在兴山可接郑渝高速线。下堡坪为越行站，按非办客点处理。官方公布宜昌北至兴山全长 101 公里，程序将剩余 92 公里按两段底图轨迹比例分配并取整为 46、46 公里。该值用于经由和时分筛选，不能用于计价。地图按轨道坐标绘制，包含两站进出站部分，实测约 102.79 公里。
+旧下载资料在内存中补齐主线，新版客里表已有同名主线时沿用其线路与里程。使用旧版保存的智能搜索断点时，仍恢复该断点原来的线路图。
+https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202609/t20260928_6023731.shtml
+https://www.china-emu.cn/RailRoads/Line/?LineName=宜兴高速铁路
+https://www.openstreetmap.org/relation/14615810
+
+全国线路复核版补充（2026 年 12 月 12 日）
+
+昆山南的京沪高速线与沪宁高速线禁止相互转线，双向生效。已从内置接算关系移除冲突记录。导入旧表或手选线路时仍执行此限制。上海侧保留虹安线等有依据的接续。庐山至永修的原有规则继续有效。镇江至苏州的京沪线与沪宁高速线禁换范围含镇江、苏州两端。原始接算表及股道记录保留，构建经由时优先执行禁换规则，同线运行和镇江联络线的接续不受影响。
+本版新增呼衡、杜岳、米雄、上饶东南、上饶西南、曹坊、关惠、新立屯 8 条联络线。补齐天蒲线、广惠城际至惠州北以及宝中线崇信等节点。保留宜昌北至兴山主线。在旧表上按相邻站序补点，已下载文件保持原样。
+新增接轨和站序依据公开开通资料及 OSM 轨迹整理。部分里程按沿线长度估算或在既有总里程内分配，仅供搜索和绘图。既有粤海轮渡线海安南至海口保留原表 180 公里结算里程，图上单独采用轮渡航线与两端股道。
+开通或工程资料
+https://sc.people.com.cn/n2/2026/1030/c345167-41736791.html
+https://www.gdhmo.gov.cn/ygadwqcs/hz/content/post_100519.html
+https://jtt.shandong.gov.cn/art/2022/9/19/art_12459_10304345.html
+https://sthjt.shaanxi.gov.cn/sy/gs/202105/P020241011626823052985.pdf#page=59
+https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260929_4884722.html
+底图线路关系（© OpenStreetMap contributors，ODbL 1.0）
+https://www.openstreetmap.org/relation/20269328
+https://www.openstreetmap.org/relation/17641020
+https://www.openstreetmap.org/relation/19766151
+https://www.openstreetmap.org/relation/19766150
+https://www.openstreetmap.org/relation/20149286
+https://www.openstreetmap.org/relation/19425919
+https://www.openstreetmap.org/relation/19425920
+https://www.openstreetmap.org/relation/18047140
+https://www.openstreetmap.org/node/1783909006

@@ -1,0 +1,168 @@
+rename	京原线	@五台山	WSV
+rename	渝贵线	@遵义南	ZNE
+rename	宁蓉线	BBN	BNN
+rename	太新线	WUV	WVV
+rename	弥蒙高速线	MZM	HHM
+sequence	玉河线	MZM @蒙自东	HHM MZM
+sequence	京通线	@羊场 YED	YED @木头营子
+order	陇海线	XAY @三桥 @三民村 XYY	12 9 2
+skip	渝昆高速线渝宜段	CXW @芭蕉沟所 @九龙坡	11 5
+infill	广茂线	ZVQ	YQQ
+infill	通让线	TIT	RNT
+infill	沈丹线	FHT	WBT
+infill	沈吉线	SDT	FET
+infill	沈吉线	@苍石	QYT
+infill	梅集线	SYL	THL
+infill	长白线	VYT	VAT
+infill	白阿线	GGT	WWT
+infill	干武线	TNJ	HCJ
+infill	庐铜线	LQU	@钟鸣所
+infill	青盐线	SAU	@圩洋所
+infill	陇海线	PIU	@大湖
+infill	陇海线	GGJ	LMJ
+infill	邯长线	ROP	PRP
+infill	鹰厦线	SCS	@外洋
+infill	宝成线	MYW	DYW
+infill	宁启线(北京)	NUH	HMU
+infill	宁启线(南京)	NUH	HMU
+infill	广九线	@石滩	RTQ
+infill	宁铜线	NJH	MAH
+infill	陇海线	KFF	@圃田西
+infill	湘桂线	AOQ	@灵川
+infill	邯长线	CSP	PHP
+infill	新义线	XLD	XQD
+infill	锦承线	QLD	YXD
+infill	锦承线	YSD	SUD
+infill	锦承线	SUD	CYD
+infill	通让线	TQT	YJX
+infill	干武线	GNJ	TNJ
+infill	辛泰线	LWK	ULK
+infill	白阿线	PVT	ZVT
+infill	浑白线	HJL	@江源
+add	广州东环城际线白番段
+add	穗深城际线竹新段
+add	琶莲城际线
+add	京港高速线雄商段
+add	淮阜高速线
+add	淮蚌高速线
+add	西渝高速线西康段
+add	哈伊高速线
+add	杭台高速线温玉段
+add	穆棱摆渡线
+add	铁田线
+add	天蒲线
+add	成昆线攀花段
+add	巢马高速线
+add	马鞍山南联络线
+add	磨万铁路
+join	BBA	广州东环城际线白番段	广州东环城际线花白段
+join	PRW	成昆线攀花段	成昆线成攀段
+join	PRW	成昆线攀花段	普达联络线
+join	GUH	巢马高速线	合杭高速线
+join	MNU	巢马高速线	马鞍山南联络线
+join	OMH	马鞍山南联络线	宁安城际线
+join	@磨憨边境	磨万铁路	中老昆万线昆磨段
+join	GLA	琶莲城际线	广惠城际线
+join	PYA	广州东环城际线白番段	广惠城际线
+join	PYA	广州东环城际线白番段	广肇城际线
+join	NUQ	穗深城际线竹新段	新塘联络线
+join	VXK	京港高速线雄商段	济郑高速线
+join	KDK	京港高速线雄商段	日兰高速线
+join	ZUA	穗深城际线竹新段	广州东环城际线白番段
+join	NUQ	穗深城际线竹新段	穗深城际线
+join	PTQ	琶莲城际线	广州东环城际线白番段
+join	IQP	京港高速线雄商段	京雄城际线
+join	SQF	京港高速线雄商段	京港高速线商合段
+join	OJU	淮阜高速线	淮蚌高速线
+join	PLH	淮蚌高速线	淮萧联络线
+join	BMH	淮蚌高速线	京沪高速线
+join	FXU	淮阜高速线	京港高速线商合段
+join	FXU	淮阜高速线	郑阜高速线
+join	XDY	西渝高速线西康段	武西高速线
+join	XDY	西渝高速线西康段	包西高速线
+join	HTB	哈伊高速线	哈齐客专线
+join	HTB	哈伊高速线	滨洲线
+join	VHH	杭台高速线温玉段	杭台高速线绍台段
+join	PJE	天蒲线	成雅线
+join	PST	铁田线	本桓线
+join	MLB	穆棱摆渡线	滨绥线
+join	MLB	穆棱摆渡线	穆城联络线
+distance	徐兰高速线	LPF	18 118 48
+distance	青荣城际线	MBK	33 27 23
+revision	2
+skip	干武线	GNJ YGJ QSJ	26 26
+skip	干武线	GNJ QSJ TNJ	52 37
+skip	干武线	TNJ SXJ HCJ	13 11
+skip	白阿线	PVT PZT ZVT	9 15
+skip	邯长线	CSP CRP PHP	6 6
+skip	辛泰线	LWK UXK ULK	5 8
+add	丰沙线雁沙下行段
+join	YAP	丰沙线雁沙下行段	丰沙线
+join	SCP	丰沙线雁沙下行段	丰沙线
+join	SCP	丰沙线雁沙下行段	京包线
+revision	3
+add	宜兴高速线
+join	@杨家塝所	宜兴高速线宜昌段	宜兴高速线
+join	@杨家塝所	杨闵联络线	宜兴高速线
+join	EMN	宜兴高速线	郑渝高速线
+revision	4
+infill	成都西环线	CMW	@红牌楼
+infill	贵阳环线	SNE	MGE
+infill	贵阳环线	LAE	GAE
+infill	贵阳环线	GAE	HUE
+infill	沪昆线	@上郭关所	@新寨所
+infill	胶济线	JAK	ZBK
+infill	包西线	ZQY	@何寨
+infill	侯阎线	ZQY	YNY
+infill	高新线	XOD	XLD
+infill	大郑线	XLD	SJD
+infill	宝中线	AYY	MZJ
+infill	石济客专线	IJP	IHP
+infill	京港高速线雄商段	SZI	HOI
+infill	霸徐线	FOP	FEP
+infill	沪昆高速线	YGG	SRG
+infill	淮阜高速线	OJU	MCU
+infill	淮蚌高速线	OJU	GZU
+extend	广惠城际线	NKQ	HUA
+extend	天蒲线	ITW	@天府
+extend	天蒲线	PJE	CYE
+add	呼衡联络线
+add	杜岳联络线
+add	米雄联络线
+add	上饶东南联络线
+add	上饶西南联络线
+add	曹坊联络线
+add	关惠联络线
+add	新立屯联络线
+join	@关山	关惠联络线	包西线
+join	@苏家所	关惠联络线	侯阎线
+join	@新泉（高新线）	新立屯联络线	高新线
+join	@么荒	新立屯联络线	大郑线
+join	ZUP	京通线	唐包京通联络线
+join	TXX	富西线	塔韩线
+join	@城子坦东	金城线	城庄线
+join	@小团山所	小团山联络线	沪昆高速线
+join	RAT	长白线	大安联络线
+join	@牛王北所	上牛联络线	贵阳环线
+join	@汪家庄所	汪兰联络线	贵阳环线
+join	@兰花坡所	汪兰联络线	贵阳环线
+join	@秦祺村所	秦双联络线	沪昆线
+join	@黄台	胶济线	黄东联络线
+join	@草金所	成都西环线	西环成雅联络线
+join	@龙泉	长图线	龙泉联络线
+join	@三汇镇	襄渝线	达成线
+join	@天府	天蒲线	成宜高速线
+join	CYE	天蒲线	成雅线
+join	@呼家村所	呼衡联络线	京港高速线雄商段
+join	IHP	呼衡联络线	石济客专线
+join	@岳家村所	杜岳联络线	京港高速线雄商段
+join	@杜家村所	杜岳联络线	石济客专线
+join	@米宁庄所	米雄联络线	霸徐线
+join	IQP	米雄联络线	京雄城际线
+join	IQP	米雄联络线	京港高速线雄商段
+join	SRG	上饶东南联络线	合福高速线
+join	SRG	上饶西南联络线	沪昆高速线
+join	@上饶所	上饶东南联络线	上饶西南联络线
+join	@京福所	上饶东南联络线	沪昆高速线
+join	@曹坊所	曹坊联络线	淮阜高速线
+join	@耿湾所	曹坊联络线	淮蚌高速线

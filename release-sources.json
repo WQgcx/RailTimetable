@@ -1,0 +1,190 @@
+{
+  "hot": {
+    "file": "national.zip",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/CHN/railways/hotosm_chn_railways_osm_geojson.zip",
+    "sha256": "d1bfb82dd0cf1dded399391a858f7d1b2a722c5a9e3ab6b9c6de91f653c03137"
+  },
+  "stations": {
+    "file": "coordinates.csv",
+    "url": "https://raw.githubusercontent.com/wensimehrp/chinese-railway-gtfs/main/coordinates.csv",
+    "sha256": "91428bec8b3e5cfdadc9bf42c767e89eacfdaa2c33878b5c903ac2581a9a3f8a"
+  },
+  "snapshot": "2026-12-10T09:43:12Z",
+  "pbf": [
+    {
+      "file": "railway-china-anhui.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-anhui.osm.pbf",
+      "sha256": "f926ae88bb147b1d2ed277f1323a498e5f17738b8dfaddfc3348483417ce1ac5"
+    },
+    {
+      "file": "railway-china-beijing.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-beijing.osm.pbf",
+      "sha256": "55779737b7e7f0c0ecdcc8083523be794bab95eeda6ea1be9a4c742a65ff57ad"
+    },
+    {
+      "file": "railway-china-chongqing.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-chongqing.osm.pbf",
+      "sha256": "2ad93ebbfd441c39d910a27a6012088cd58e77e218de5a607accefcd81e828cf"
+    },
+    {
+      "file": "railway-china-fujian.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-fujian.osm.pbf",
+      "sha256": "d7d7fa8bc6c08a97de052002a6dfb3e9e60c3d68173a0c54bb4f8765328de3c5"
+    },
+    {
+      "file": "railway-china-gansu.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-gansu.osm.pbf",
+      "sha256": "5c354af6e57fc9f4619c053236c329a49cb151c026e2b0e4cd5c0677caa20cfc",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-guangdong.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-guangdong.osm.pbf",
+      "sha256": "d9eaa50e8473d06df191cd84a7a3fa715ef8e5eec53d77b7b679b56b633289ce"
+    },
+    {
+      "file": "railway-china-guangxi.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-guangxi.osm.pbf",
+      "sha256": "04f63b8ef05ee4fae19229a29ca6d533431dd6c7670d4005bb0c2c03c0bc4569"
+    },
+    {
+      "file": "railway-china-guizhou.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-guizhou.osm.pbf",
+      "sha256": "d3c383be1817c42a7103fd702e2c8e3ee1509ea97aa518418c0b6b13b7cc83f6",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-hainan.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-hainan.osm.pbf",
+      "sha256": "04a38d3d9cbfb54492f254d1d9ad7f2932981fbdeee80fc1cff294435d3c17d6",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-hebei.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-hebei.osm.pbf",
+      "sha256": "2c14b6c2b8b074ac4ac4c768ebd22a317b23b6cc00448208648750507c11a9eb"
+    },
+    {
+      "file": "railway-china-heilongjiang.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-heilongjiang.osm.pbf",
+      "sha256": "0a14e571e9bee87610a22a9e43cda416d624d17311e716e10d328fcf76701eb4",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-henan.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-henan.osm.pbf",
+      "sha256": "666388b56a731eec26224ace786f0db494c5054ca996cd976671f8887e4477eb"
+    },
+    {
+      "file": "railway-china-hong-kong.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-hong-kong.osm.pbf",
+      "sha256": "5882777d54b5c5f290e2e89ec59dd87e7da2639ef0b6f86a99f9bfc259027d32"
+    },
+    {
+      "file": "railway-china-hubei.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-hubei.osm.pbf",
+      "sha256": "b7c5eb01a2a81e1f05a2887be2c4fb9d9342ad84d2716450a3d9545e79c8f162"
+    },
+    {
+      "file": "railway-china-hunan.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-hunan.osm.pbf",
+      "sha256": "9e66e3adadf6e842fbafb31bb2a8fb5c50eef58cb21d26e89cd3a9494e769615"
+    },
+    {
+      "file": "railway-china-inner-mongolia.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-inner-mongolia.osm.pbf",
+      "sha256": "cf54fa80dfecd5db6d5efd8051603b0c8da23fc47ac91c4694d567c72dab9e6a",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-jiangsu.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-jiangsu.osm.pbf",
+      "sha256": "c18edc56aa60ca0888f2b0104fd2c3d218681cf288f3ec436abe2b5455393f36"
+    },
+    {
+      "file": "railway-china-jiangxi.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-jiangxi.osm.pbf",
+      "sha256": "43a7dbb2bd2730270fba1979db2fa7a9a721b393e082315fac281955c196389a"
+    },
+    {
+      "file": "railway-china-jilin.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-jilin.osm.pbf",
+      "sha256": "933f5354accf16932e25ceeab524455f9297b3f62dafc06095b37287b0565358",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-liaoning.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-liaoning.osm.pbf",
+      "sha256": "c9dc93790de2d037d44351f5e885d79625c6d229e38b543d448eb5a1b9a66b9e",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-ningxia.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-ningxia.osm.pbf",
+      "sha256": "d2957c7efb01d475be1e79ed4a5e0ad55eca331ea74190989c02fb7ae692bc57",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-qinghai.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-qinghai.osm.pbf",
+      "sha256": "32953802a3b64d74e2ba2b2b1726998f36696f276c2a966daee393bf99238735",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-shaanxi.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-shaanxi.osm.pbf",
+      "sha256": "e82fe55c6343786e2cc9e91d0969572e53956c79e1a5206f5d16d679a13b0648",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-shandong.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-shandong.osm.pbf",
+      "sha256": "63cd7f31f7d80a676c6e52eff88421c2c63b0818983f0448bd3ff57758b52c70"
+    },
+    {
+      "file": "railway-china-shanghai.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-shanghai.osm.pbf",
+      "sha256": "3411121d058e5531fb0d5c87985a73de6789d7356858887da3e00a1aa55bc0fb"
+    },
+    {
+      "file": "railway-china-shanxi.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-shanxi.osm.pbf",
+      "sha256": "633621b78ba105319edb29e8039231479110ac66ba8d7a8efe76a336cdb8b065",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-sichuan.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-sichuan.osm.pbf",
+      "sha256": "e862ccab26b9359ca7f76feb4e4c81e5d3eb34b0e679c4c8b0d172a13523abf5",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-tianjin.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-tianjin.osm.pbf",
+      "sha256": "aee4d7cb865a440bd4547d528a337c0ac3c334e3af90d263255929a0f41416a3"
+    },
+    {
+      "file": "railway-china-tibet.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-tibet.osm.pbf",
+      "sha256": "1be7757519d62c6b98b71bc9e7a46cb6772de1e464c5b469ad52244bb8ef2998",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-xinjiang.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-xinjiang.osm.pbf",
+      "sha256": "5c5f52044bc531864eaccb9e53f43b36bb335ecf662d80f19b837909ac866e34",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-yunnan.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-yunnan.osm.pbf",
+      "sha256": "2988464961fd81ae2f0819a593df3012a4699c8ea3828a26f655eef77037a8a7",
+      "snapshot": "2026-12-11T11:19:03Z"
+    },
+    {
+      "file": "railway-china-zhejiang.osm.pbf",
+      "url": "https://storage.lihugang.top/geo_data/railway-china-zhejiang.osm.pbf",
+      "sha256": "8f80e45894d540a5e208e53106ac1b1c969f7dce8f283289c1884a02d1fa3d71"
+    }
+  ]
+}

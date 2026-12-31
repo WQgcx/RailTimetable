@@ -1,0 +1,15 @@
+# Preserve packaged reference data byte for byte, including its line endings.
+*.tsv -text
+*.txt -text
+*.manifest -text
+*.json -text
+*.bin binary
+*.zip binary
+*.gz binary
+*.jpg binary
+*.ico binary
+*.cmd text eol=crlf
+*.cs text eol=crlf
+*.png binary
+*.md text eol=lf
+LICENSE text eol=lf

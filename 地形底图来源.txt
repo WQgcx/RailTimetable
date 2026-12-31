@@ -1,0 +1,10 @@
+数据名称：Natural Earth 1:50m Gray Earth with Shaded Relief, Hypsography and Flat Water，3.2.0。
+来源：https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/
+数据包：https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR_W.zip
+许可：Natural Earth 公有领域。https://www.naturalearthdata.com/about/terms-of-use/
+本程序裁取东经 68° 至 142°、北纬 14° 至 58° 范围，将灰度和水域着色后重投影为地图底纹。地形明暗来自原数据的晕渲与分层设色，不提供海拔查询。
+
+立体 PNG 使用 GMT Earth Relief 的 10 弧分 SRTM15+ V2.7 格网。格网由 GMT 对原始数据滤波后降采样，适于表达区域山系。程序裁取相同区域并将海面以下设为零，以斜视及夸张高度绘制。
+数据：https://oceania.generic-mapping-tools.org/server/earth/earth_relief/earth_relief_10m_g.grd
+说明：https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html
+引用：Tozer, B., Sandwell, D. T., Smith, W. H. F., Olson, C., Beale, J. R., and Wessel, P. (2019), Global Bathymetry and Topography at 15 Arc Sec: SRTM15+. https://doi.org/10.1029/2019EA000658
