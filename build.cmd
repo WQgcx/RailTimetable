@@ -9,6 +9,7 @@ set "target=/target:winexe /out:RailTimetableOpen.exe"
 if /i "%~1"=="test" set "target=/target:exe /main:OpenChecks /out:OpenChecks.exe verification\OpenChecks.cs verification\MapChecks.cs verification\CalendarChecks.cs"
 "%compiler%" /nologo %target% /platform:anycpu /optimize+ /codepage:65001 /win32manifest:app.manifest ^
  /win32icon:CR.ico /resource:CR.ico,CR.ico ^
+ /resource:LICENSE,LICENSE /resource:THIRD_PARTY_NOTICES.md,THIRD_PARTY_NOTICES.md ^
  /resource:output_gtfs.zip,output_gtfs.zip ^
  /resource:stations.tsv,stations.tsv /resource:station-pinyin.tsv,station-pinyin.tsv /resource:station-renames.tsv,station-renames.tsv ^
  /resource:rail-lines.tsv,rail-lines.tsv /resource:rail-mileage.tsv,rail-mileage.tsv ^

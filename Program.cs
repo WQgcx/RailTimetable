@@ -9,6 +9,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+[assembly: System.Reflection.AssemblyTitle("RailTimetable · 列车时刻表查询（公开数据版）")]
+[assembly: System.Reflection.AssemblyProduct("RailTimetable")]
+[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Chengxin Gong (WQgcx)")]
+[assembly: System.Reflection.AssemblyFileVersion("2026.12.31.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("2026.12.31")]
+
 internal static class Program
 {
     [STAThread]

@@ -2,7 +2,11 @@
 
 在 Windows 上查询中国铁路计划时刻，绘制一个或多个车站的直达范围，或比较两趟列车的停站和路径。车站查询和绘图可以离线使用。可查北京时间今天起的 15 天，含今天。实际开行情况请以铁路公告为准。
 
-**允许非商业使用、修改和再分发。** 你可以在任何平台分享源码、修改版和编译产物（含 EXE），请保留版权声明和[非商业使用许可](LICENSE)。商业使用须事先取得书面许可。[第三方数据和服务](THIRD_PARTY_NOTICES.md)沿用各自条款。本仓库只发布源码和配套数据，不提供预编译 EXE。
+**[下载 Windows 公开数据版（EXE）](https://github.com/WQgcx/RailTimetable/releases/latest/download/RailTimetableOpen.exe)** · [版本说明与 SHA-256 校验值](https://github.com/WQgcx/RailTimetable/releases/latest)
+
+在装有 .NET Framework 4.8 的 Windows 上，下载后直接运行 `RailTimetableOpen.exe`，无需安装。若内置数据未覆盖查询日，请在程序底部点击「更新时刻表」。也可以[从源码编译](#编译与运行)。
+
+**允许非商业使用、修改和再分发。** 你可以在任何平台分享源码、修改版和编译产物（含 EXE），请保留版权声明和[非商业使用许可](LICENSE)。商业使用须事先取得书面许可。[第三方数据和服务](THIRD_PARTY_NOTICES.md)沿用各自条款。公开版 EXE 已内嵌许可和第三方说明。
 
 Windows · C# · .NET Framework 4.8 · [Non-commercial use and redistribution](LICENSE) · [Software](https://wqgcx.github.io/software/)
 
