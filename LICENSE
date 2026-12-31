@@ -1,70 +1,56 @@
-RailTimetable 非商业研究许可（第 1 版）
+RailTimetable 非商业使用许可（第 2 版）
 Copyright (c) 2026 Chengxin Gong (WQgcx)
 
 1. 适用范围
-本许可仅适用于权利人有权许可的 RailTimetable 原创程序代码、测试和构建
+本许可适用于权利人有权许可的 RailTimetable 原创程序代码、测试和构建
 脚本（下称“软件”）。第三方数据、地图、素材和服务各自适用其原有条款，
 详见 THIRD_PARTY_NOTICES.md。本许可不限制法律规定不可排除的权利。
 
-2. 许可范围
-在遵守本许可的前提下，权利人授予你免费的、非独占、不可转让、不可再
-许可的权利，仅为你自己的非商业研究在本地复制、阅读、修改、编译、运行
-和测试软件。你须保留版权声明和本许可。可发表不含软件代码或构建产物的
-研究结论，可分享原仓库链接。使用研究数据和地图时须遵守各自的授权。
+2. 非商业使用与传播
+权利人免费授予任何人非独占的权利，允许为任何非商业目的使用、复制、
+修改、编译、运行、测试、展示、发布和再分发软件的全部或部分。你可以
+在任何平台分享原版或修改版，包括源代码和编译产物（如 EXE），也可以
+提供非商业服务。使用范围不限于研究。
 
-3. 限制
-未经权利人事先书面许可，不得将软件或其任何修改版用于商业目的或研究
-以外的用途，包括商业研发、收费服务、销售、出租或集成到商业产品中。
-不得向第三方提供、转发、转载、镜像、发布、分发或再许可全部或部分
-软件，无论是否收费，也无论是源码、修改版、衍生版本还是编译产物（含
-EXE）。不得将软件作为服务提供给第三方。
+再分发时，请随软件保留版权声明和本许可。每位接收者均可直接依本许可
+行使上述权利。
 
-4. GitHub 平台
-本许可不限制 GitHub 服务条款就公开仓库已授予的权利，包括在 GitHub
-内查看及使用平台的 Fork 功能。此例外不另行授权在其他位置发布副本、
-上传构建产物或以其他方式再分发软件。
+3. 商业使用
+未经权利人事先书面许可，不得将软件或其修改版用于商业目的。商业使用
+指主要为获取商业利益或金钱报酬而使用软件，包括出售软件、提供收费服务
+或将软件集成到商业产品中。
 
-5. 其他
-未明确授予的权利均予保留。违反本许可时，上述授权自动终止。在法律
-允许的范围内，软件按现状提供，不作任何明示或默示保证，权利人不对
-使用软件造成的损失承担责任。中英文版本如有歧义，以中文为准。
+4. 其他
+在法律允许的范围内，软件按现状提供，不作任何明示或默示保证，权利人
+不对使用软件造成的损失承担责任。中英文版本如有歧义，以中文为准。
 
-RailTimetable Non-Commercial Research License, version 1
+RailTimetable Non-Commercial Use License, version 2
 Copyright (c) 2026 Chengxin Gong (WQgcx)
 
 1. Scope
-This license covers only the original RailTimetable program code, tests and
-build scripts that the copyright holder is entitled to license (the Software).
+This license covers the original RailTimetable program code, tests and build
+scripts that the copyright holder is entitled to license (the Software).
 Third-party data, maps, assets and services retain their separate terms. See
 THIRD_PARTY_NOTICES.md. This license does not restrict rights that applicable
 law makes non-waivable.
 
-2. Permission
-Subject to these terms, you have a royalty-free, non-exclusive, non-transferable
-and non-sublicensable license to copy, study, modify, compile, run and test the
-Software locally solely for your own non-commercial research. Keep the copyright
-notice and this license. You may link to the original repository and publish
-findings that do not contain the code or build artifacts. Observe the applicable
-terms for research data and maps.
+2. Non-commercial use and redistribution
+The copyright holder grants everyone a royalty-free, non-exclusive license to
+use, copy, modify, compile, run, test, display, publish and redistribute all
+or part of the Software for any non-commercial purpose. You may share original
+or modified versions on any platform, in source or compiled form (including
+executables), and provide non-commercial services. Use is not limited to research.
 
-3. Restrictions
-Without prior written permission from the copyright holder, you may not use
-the Software or modified versions for commercial or non-research purposes,
-including commercial R&D, paid services, sales, rental or integration into a
-commercial product. You may not supply, forward, repost, mirror, publish,
-distribute or sublicense any part of the Software to others, with or without
-charge. This includes source code, modifications, derivatives and compiled
-artifacts such as executables. You may not offer the Software as a service.
+When redistributing the Software, retain the copyright notice and this license
+with it. Each recipient receives these rights directly under this license.
 
-4. GitHub
-Rights already granted under the GitHub Terms of Service for public
-repositories, including viewing and using GitHub's fork feature within GitHub,
-are unaffected. This exception grants no additional right to republish copies
-elsewhere, upload build artifacts or otherwise redistribute the Software.
+3. Commercial use
+Commercial use of the Software or modified versions requires prior written
+permission from the copyright holder. Commercial use means use primarily for
+commercial advantage or monetary compensation, including selling the Software,
+offering paid services or integrating it into a commercial product.
 
-5. Other terms
-All other rights are reserved. These permissions terminate automatically upon
-breach. To the extent allowed by law, the Software is supplied as is, without
-express or implied warranties, and the copyright holder disclaims liability
-for damages arising from its use. The Chinese version controls in case of
-ambiguity.
+4. Other terms
+To the extent allowed by law, the Software is supplied as is, without express
+or implied warranties, and the copyright holder disclaims liability for damages
+arising from its use. The Chinese version controls in case of ambiguity.

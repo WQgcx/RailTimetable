@@ -2,9 +2,9 @@
 
 在 Windows 上查询中国铁路计划时刻，绘制一个或多个车站的直达范围，或比较两趟列车的停站和路径。车站查询和绘图可以离线使用。可查北京时间今天起的 15 天，含今天。实际开行情况请以铁路公告为准。
 
-**仅供非商业研究。** 本仓库公开源码，不提供预编译 EXE。请先阅读[研究许可](LICENSE)与[第三方数据说明](THIRD_PARTY_NOTICES.md)。允许在 GitHub 站内 Fork，禁止另行分发源码、修改版或编译产物。
+**允许非商业使用、修改和再分发。** 你可以在任何平台分享源码、修改版和编译产物（含 EXE），请保留版权声明和[非商业使用许可](LICENSE)。商业使用须事先取得书面许可。[第三方数据和服务](THIRD_PARTY_NOTICES.md)沿用各自条款。本仓库只发布源码和配套数据，不提供预编译 EXE。
 
-Windows · C# · .NET Framework 4.8 · [Non-commercial research only](LICENSE) · [Software](https://wqgcx.github.io/software/)
+Windows · C# · .NET Framework 4.8 · [Non-commercial use and redistribution](LICENSE) · [Software](https://wqgcx.github.io/software/)
 
 ## 示例
 
